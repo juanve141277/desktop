@@ -84,7 +84,7 @@ void PropagateLocalRemove::start()
     qCInfo(lcPropagateLocalRemove) << "Start propagate local remove job";
     qCInfo(lcPermanentLog) << "delete" << _item->_file << _item->_discoveryResult;
 
-    _moveToTrash = propagator()->syncOptions()._moveFilesToTrash;
+    _moveToTrash = propagator()->syncOptions()._moveFilesToTrash || _item->_wantsSpecificActions == SyncFileItem::SynchronizationOptions::MoveToClientTrashBin;
 
     if (propagator()->_abortRequested)
         return;

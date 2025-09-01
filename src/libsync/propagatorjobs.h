@@ -31,10 +31,18 @@ public:
         : PropagateItemJob(propagator, item)
     {
     }
+
+    void willDeleteItemToClientTrashBin(const SyncFileItemPtr &item)
+    {
+        _deleteToClientTrashBin.push_back(item);
+    }
+
     void start() override;
 
 private:
     bool removeRecursively(const QString &path);
+
+    QList<SyncFileItemPtr> _deleteToClientTrashBin;
 
     bool _moveToTrash = false;
 };
