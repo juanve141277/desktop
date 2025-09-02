@@ -18,6 +18,13 @@ IF(BUILD_UPDATER)
     add_subdirectory(updater)
 endif()
 
+# Branding switch
+option(IS_BRANDED_CLIENT "If ON, use neutral state icons; if OFF, use Nextcloud themed state icons" OFF)
+set(STATE_SUBDIR "")
+if(IS_BRANDED_CLIENT)
+    set(STATE_SUBDIR "neutral/")
+endif()
+
 configure_file(${CMAKE_SOURCE_DIR}/theme.qrc.in ${CMAKE_SOURCE_DIR}/theme.qrc)
 set(theme_dir ${CMAKE_SOURCE_DIR}/theme)
 
